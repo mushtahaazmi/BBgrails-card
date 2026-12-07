@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#151f1e">
+<title>بطاقة نقاط BBGrails</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: "IBM Plex Sans Arabic"; src: url("fonts/plex-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "IBM Plex Sans Arabic"; src: url("fonts/plex-medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "IBM Plex Sans Arabic"; src: url("fonts/plex-semibold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "IBM Plex Sans Arabic"; src: url("fonts/plex-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Noto Naskh Arabic"; src: url("fonts/naskh-variable.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+  :root { --bg:#151f1e; --panel:#1b2827; --line:rgba(198,160,98,.28); --gold:#d9b878; --cream:#f2ece0; --muted:#a9b3ae; --plus:#8fd3a4; --minus:#e9a08f; }
+  * { box-sizing:border-box; margin:0; }
+  html { background:var(--bg); }
+  body { min-height:100vh; font-family:"Manrope", "IBM Plex Sans Arabic", sans-serif; color:var(--cream); background:radial-gradient(120% 60% at 50% -10%, rgba(198,160,98,.16), transparent 60%), var(--bg); display:flex; justify-content:center; padding:24px 16px 48px; }
+  main { width:100%; max-width:440px; display:flex; flex-direction:column; gap:20px; }
+  .logo { display:block; width:150px; height:auto; margin:4px auto 0; }
+  .card { position:relative; overflow:hidden; border:1px solid var(--line); border-radius:24px; padding:24px; background:linear-gradient(155deg, #223331 0%, #172221 55%, #131c1b 100%); box-shadow:0 1px 0 rgba(255,255,255,.05) inset, 0 1px 2px rgba(0,0,0,.5), 0 24px 60px rgba(0,0,0,.45); }
+  .card::after { content:""; position:absolute; inset:-40% -60% auto auto; width:260px; height:260px; border-radius:50%; background:radial-gradient(circle, rgba(217,184,120,.18), transparent 65%); animation:drift 9s ease-in-out infinite alternate; pointer-events:none; }
+  @keyframes drift { to { transform:translate(-30px, 24px); } }
+  .who { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  .name { font-size:20px; font-weight:600; }
+  .code { font-size:14px; color:var(--gold); letter-spacing:.04em; direction:ltr; }
+  .label { margin-top:28px; font-size:14px; color:var(--muted); }
+  .balance { display:flex; align-items:baseline; gap:10px; margin-top:4px; }
+  .num { font-family:"Cormorant Garamond", "Noto Naskh Arabic", serif; font-size:64px; font-weight:700; line-height:1.05; letter-spacing:-.02em; font-variant-numeric:tabular-nums; direction:ltr; }
+  .unit { font-size:18px; color:var(--gold); font-weight:600; }
+  .upd { margin-top:18px; font-size:13px; color:var(--muted); }
+  h2 { font-size:16px; font-weight:600; padding:0 4px; }
+  ul { list-style:none; padding:0; border:1px solid rgba(242,236,224,.08); border-radius:18px; background:var(--panel); }
+  li { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 16px; }
+  li + li { border-top:1px solid rgba(242,236,224,.07); }
+  .r { font-size:15px; line-height:1.4; }
+  .d { font-size:13px; color:var(--muted); margin-top:2px; }
+  .p { font-size:16px; font-weight:600; font-variant-numeric:tabular-nums; direction:ltr; white-space:nowrap; }
+  .p.plus { color:var(--plus); } .p.minus { color:var(--minus); }
+  .empty, .state { text-align:center; color:var(--muted); font-size:15px; line-height:1.6; padding:28px 16px; }
+  .state b { display:block; color:var(--cream); font-size:18px; margin-bottom:6px; }
+  .sk { height:16px; border-radius:8px; background:linear-gradient(90deg, rgba(242,236,224,.06), rgba(242,236,224,.12), rgba(242,236,224,.06)); background-size:200% 100%; animation:sh 1.4s linear infinite; }
+  @keyframes sh { to { background-position:-200% 0; } }
+  .foot { text-align:center; font-size:13px; color:var(--muted); }
+  .foot a { color:var(--gold); text-decoration:none; }
+  button { font:inherit; color:var(--bg); background:var(--gold); border:0; border-radius:999px; padding:10px 20px; margin-top:14px; font-weight:600; cursor:pointer; transition:transform .12s, filter .12s; }
+  button:hover { filter:brightness(1.06); } button:active { transform:scale(.97); }
+  .lang { display:flex; justify-content:center; gap:4px; padding:4px; border:1px solid var(--line); border-radius:999px; align-self:center; }
+  .lang button { margin:0; background:transparent; color:var(--muted); padding:6px 14px; }
+  .lang button[aria-pressed="true"] { background:var(--gold); color:var(--bg); }
+  .lang button:focus-visible, .amt input:focus-visible, button:focus-visible { outline:2px solid var(--cream); outline-offset:3px; }
+  .badge { display:inline-flex; align-items:center; gap:6px; margin-top:10px; padding:4px 12px; border-radius:999px; font-size:13px; font-weight:600; color:var(--bg); background:linear-gradient(135deg, #ecd39a, #c6a062); direction:ltr; }
+  .badge.base { color:var(--cream); background:rgba(242,236,224,.1); }
+  .sec { border:1px solid rgba(242,236,224,.08); border-radius:18px; background:var(--panel); padding:18px; display:flex; flex-direction:column; gap:12px; }
+  .sec h3 { font-size:15px; font-weight:600; color:var(--gold); }
+  .perk { font-size:17px; font-weight:600; line-height:1.5; }
+  .meta { font-size:14px; color:var(--muted); line-height:1.6; }
+  .dots { display:flex; gap:6px; } .dot { width:14px; height:14px; border-radius:50%; border:1.5px solid var(--gold); } .dot.used { background:var(--gold); }
+  .bar { height:10px; border-radius:999px; background:rgba(242,236,224,.08); overflow:hidden; } .bar i { display:block; height:100%; border-radius:999px; background:linear-gradient(90deg, #c6a062, #ecd39a); transition:width .8s cubic-bezier(.2,.8,.2,1); }
+  .note { font-size:14px; line-height:1.6; border-radius:12px; padding:10px 12px; background:rgba(217,184,120,.1); border:1px solid rgba(217,184,120,.3); }
+  .big { font-size:28px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { font:inherit; font-size:14px; font-weight:600; color:var(--cream); background:rgba(242,236,224,.06); border:1px solid rgba(242,236,224,.14); border-radius:999px; padding:8px 14px; margin:0; cursor:pointer; font-variant-numeric:tabular-nums; transition:transform .12s, background .12s; }
+  .chip:hover { background:rgba(242,236,224,.1); } .chip:active { transform:scale(.97); }
+  .chip[aria-pressed="true"] { color:var(--bg); background:var(--gold); border-color:var(--gold); }
+  .amt { display:flex; align-items:center; gap:10px; border:1px solid rgba(242,236,224,.16); border-radius:14px; background:rgba(0,0,0,.18); padding:6px 14px; }
+  .amt:focus-within { border-color:var(--gold); }
+  .amt input { flex:1; min-width:0; font:inherit; font-size:24px; font-weight:700; color:var(--cream); background:transparent; border:0; outline:0; padding:6px 0; direction:ltr; text-align:right; font-variant-numeric:tabular-nums; }
+  .amt span { color:var(--muted); font-size:15px; }
+  [dir="ltr"] .amt input { text-align:left; }
+  .worth { font-size:16px; } .worth b { color:var(--gold); font-size:20px; font-variant-numeric:tabular-nums; }
+  .wide { width:100%; margin-top:2px; } button:disabled { opacity:.5; cursor:default; }
+  .ok { color:var(--plus); } .err { color:var(--minus); }
+  @media (prefers-reduced-motion: reduce) { .card::after, .sk { animation:none; } }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="logo.png" alt="BBGrails">
+  <nav class="lang" aria-label="Language / اللغة" dir="ltr">
+    <button type="button" data-lang="ar" aria-pressed="true" lang="ar">العربية</button>
+    <button type="button" data-lang="en" aria-pressed="false" lang="en">English</button>
+  </nav>
+  <div id="app" aria-live="polite">
+    <section class="card"><div class="sk" style="width:45%"></div><div class="sk" style="width:70%;height:48px;margin-top:32px"></div><div class="sk" style="width:35%;margin-top:18px"></div></section>
+  </div>
+  <p class="foot" id="footer">BBGrails · برنامج الولاء · نلتقي لايف على Trofee</p>
+</main>
+<script>
+// Paste the Google Apps Script web app URL (ends with /exec) here.
+const API_URL = "https://script.google.com/macros/s/AKfycbz2FvggTs1b5pu9zxUdugqkkKZP86696In-oKC_fR-oIf-UscJQGu7TxcKVY0SZALBg/exec";
+const app = document.getElementById("app"), footer = document.getElementById("footer");
+const nf = new Intl.NumberFormat("en");
+const token = (new URLSearchParams(location.search).get("m") || "").toLowerCase();
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let locale = "ar";
+try { if (localStorage.getItem("bbgrails-card-language") === "en") locale = "en"; } catch {}
+let card = null, pick = 0, asking = false, sent = null, sendErrCode = "", pageState = "loading";
+const tr = (ar, en) => locale === "en" ? en : ar;
+const sar = (v) => nf.format(Math.round(v * 100) / 100);
+const date = (ms, time) => new Intl.DateTimeFormat(locale === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", {day:"numeric", month:"long", ...(time ? {hour:"numeric",minute:"2-digit"} : {year:"numeric"}), timeZone:"Asia/Riyadh"}).format(ms);
+const items = (n) => locale === "en" ? `${nf.format(n)} ${n === 1 ? "item" : "items"}` : n === 1 ? "شي واحد" : n === 2 ? "شيئين" : `${nf.format(n)} أشياء`;
+const errorText = (c) => ({
+  pending: tr("عندك طلب قيد المراجعة. بنأكده لك قريب.","You already have a request under review."),
+  invalid_amount: tr("رصيدك تغيّر. حدّث الصفحة وجرّب مرة ثانية.","Your balance may have changed. Refresh and try again."),
+  closed: tr("التحويل موقف مؤقتًا. تواصل معنا.","Redemption is temporarily unavailable. Contact us."),
+  busy: tr("فيه ضغط بسيط. جرّب بعد ثواني.","The service is busy. Try again in a few seconds."),
+  network: tr("ما قدرنا نرسل الطلب. تأكد من الإنترنت وجرّب مرة ثانية.","We couldn't send your request. Check your connection and try again."),
+  unknown: tr("ما قدرنا نرسل الطلب. جرّب مرة ثانية.","We couldn't send your request. Please try again.")
+})[c] || tr("ما قدرنا نرسل الطلب. جرّب مرة ثانية.","We couldn't send your request. Please try again.");
+
+// Existing custom transaction text stays exactly as recorded. Only recognized descriptions are translated.
+function reasonText(reason) {
+  const text = String(reason || "");
+  if (locale === "ar") return text;
+  const fixed = {
+    "المشاركة بالبريك":"Break participation", "متابعة إنستغرام":"Instagram follow", "نقاط يدوية":"Manual points adjustment",
+    "انتهت صلاحية النقاط":"Points expired", "سبوت في البريك":"Break spot", "نقاط":"Points",
+    "حضور البث":"Live stream attendance", "منشن أو شير":"Mention or share",
+    "توقّع النتيجة بالضبط":"Exact score prediction", "توقّع الفائز صح":"Correct winner prediction"
+  };
+  if (fixed[text]) return fixed[text];
+  let m = text.match(/^تحويل نقاط لرصيد\s+([\d,.]+)\s+ريال$/);
+  if (m) return `Converted points to ${m[1]} SAR purchase credit`;
+  m = text.match(/^شراء بـ\s*([\d,.]+)\s+ريال$/);
+  if (m) return `Purchase of ${m[1]} SAR`;
+  m = text.match(/^(\d+) سبوتات في البريك$/);
+  if (m) return `${m[1]} break spots`;
+  const games = {"تحدي الكورة":"Football Quiz", "مين اللاعب؟":"Guess the Player", "ابحث عن الكنز":"Treasure Hunt", "مسيرة اللاعب":"Player Career", "لغز الإيموجي":"Emoji Puzzle", "تحدي البلنتي":"Penalty Challenge", "الهدف الذهبي":"Golden Goal", "سحب الجوائز":"Prize Draw"};
+  m = text.match(/^فوز:\s*(.+)$/);
+  if (m && games[m[1]]) return `Win: ${games[m[1]]}`;
+  return text;
+}
+function setLanguage(next) {
+  locale = next === "en" ? "en" : "ar";
+  document.documentElement.lang = locale;
+  document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === locale)));
+  footer.textContent = tr("BBGrails · برنامج الولاء · نلتقي لايف على Trofee", "BBGrails · Loyalty Program · Live on Trofee");
+  try { localStorage.setItem("bbgrails-card-language", locale); } catch {}
+  draw();
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLanguage(b.dataset.lang)));
+function state(title, text, retry) {
+  app.innerHTML = `<section class="card state"><b>${title}</b>${text}${retry ? `<br><button type="button" id="retry">${tr("جرّب مرة ثانية","Try again")}</button>` : ""}</section>`;
+  if (retry) document.getElementById("retry").onclick = load;
+}
+function rule(c) {
+  const r = c.redeem || {}; const step = Math.max(1, r.step || 1);
+  const min = Math.ceil(Math.max(r.min || step, step) / step) * step;
+  const max = Math.floor(c.balance / step) * step;
+  return { step, min, max, pv: r.pv || 0 };
+}
+function check(c, v) {
+  const R = rule(c);
+  if (!v) return {ok:false,msg:""};
+  if (v < R.min) return {ok:false,msg:tr(`أقل تحويل ${nf.format(R.min)} نقطة.`, `The minimum is ${nf.format(R.min)} points.`)};
+  if (v > c.balance) return {ok:false,msg:tr(`رصيدك ${nf.format(c.balance)} نقطة بس.`,`You only have ${nf.format(c.balance)} points.`)};
+  if (v % R.step) return {ok:false,msg:tr(`اكتب عدد من مضاعفات ${nf.format(R.step)}، مثل ${nf.format(Math.floor(v / R.step) * R.step || R.min)}.`, `Enter a multiple of ${nf.format(R.step)}, such as ${nf.format(Math.floor(v / R.step) * R.step || R.min)}.`)};
+  return {ok:true,msg:""};
+}
+function perksHtml(c) {
+  const t = c.tier; let h = "";
+  if (t && t.limit > 0) {
+    const dots = Array.from({length:t.limit},(_,i)=>`<span class="dot${i < t.used ? " used" : ""}"></span>`).join("");
+    const left = Math.max(0,t.limit-t.used);
+    h += `<div class="perk">${tr(`خصم <span dir="ltr">${t.percent}%</span> على ${items(t.limit)} من عندنا كل شهر`,`<span dir="ltr">${t.percent}%</span> off ${items(t.limit)} from us every month`)}</div>
+      <div class="dots" aria-hidden="true">${dots}</div>
+      <div class="meta">${left ? tr(`باقي لك ${items(left)} بخصم هذا الشهر`,`${items(left)} remaining at a discount this month`) : tr("استخدمت خصومات هذا الشهر كلها. ترجع أول الشهر الجاي","You've used this month's discounts. They renew on the first of next month.")}</div>`;
+  } else {
+    h += `<div class="perk">${tr("تجمع نقاط على كل شراء وكل مشاركة","Earn points on every purchase and participation")}</div><div class="meta">${tr("خصوماتك الشهرية تبدأ من مستوى Silver.","Monthly discounts begin at Silver.")}</div>`;
+  }
+  if (c.grace) h += `<div class="note">${tr(`نقاط مستواك أقل من الحد. اجمع قبل ${date(c.grace.until)} عشان ما تنزل لـ <span dir="ltr">${esc(c.grace.to)}</span>.`,`Your tier points are below the threshold. Earn more before ${date(c.grace.until)} to avoid dropping to <span dir="ltr">${esc(c.grace.to)}</span>.`)}</div>`;
+  if (c.next) {
+    const pct = Math.min(100,Math.max(0,Math.round(c.window/Math.max(1,c.next.min)*100)));
+    h += `<div class="meta">${tr(`باقي لك <b class="ok">${nf.format(c.next.need)}</b> نقطة وتصير <span dir="ltr">${esc(c.next.name)}</span>، وتاخذ هدية لما توصل.`,`<b class="ok">${nf.format(c.next.need)}</b> more tier points to reach <span dir="ltr">${esc(c.next.name)}</span>. You'll receive a gift when you get there.`)}</div>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${tr("التقدم للمستوى التالي","Progress to the next tier")}"><i style="width:${pct}%"></i></div>
+      <div class="meta">${tr(`نحسب النقاط اللي جمعتها آخر ${c.months} شهور. صرف النقاط ما ينزّل مستواك.`,`Tier points are based on what you earned in the last ${c.months} months. Spending points doesn't lower your tier.`)}</div>`;
+  } else if (t && t.limit > 0) h += `<div class="meta">${tr(`أنت في أعلى مستوى. حافظ عليه بنقاط آخر ${c.months} شهور.`,`You're at the top tier. Keep it with points earned in the last ${c.months} months.`)}</div>`;
+  return `<section class="sec"><h3>${tr("مزاياك الحين","Your current perks")}</h3>${h}</section>`;
+}
+function worthText(c,v) {
+  const R=rule(c),st=check(c,v);
+  if (v && st.ok) return tr(`تساوي <b>${sar(v*R.pv)}</b> ريال رصيد مشتريات`,`Worth <b>${sar(v*R.pv)}</b> SAR in purchase credit`);
+  return `<span class="meta">${st.msg || tr(`اكتب كم نقطة تبغى تحوّل، من ${nf.format(R.min)} لين ${nf.format(R.max)}.`,`Enter the points to convert, from ${nf.format(R.min)} to ${nf.format(R.max)}.`)}</span>`;
+}
+function creditHtml(c) {
+  const w=c.wallet||{},r=c.redeem||{}; if (!(r.pv>0) && !(w.balance>0)) return "";
+  let h=`<section class="sec"><h3>${tr("رصيد المشتريات","Purchase credit")}</h3><div class="big">${sar(w.balance||0)} <span class="unit">${tr("ريال","SAR")}</span></div>`;
+  if (w.nextExp && w.nextExpAmount>0) h+=`<div class="meta">${tr(`${sar(w.nextExpAmount)} ريال منه ينتهي ${date(w.nextExp)}.`,`${sar(w.nextExpAmount)} SAR expires on ${date(w.nextExp)}.`)}</div>`;
+  if (r.pv>0) {
+    h+=`<div class="meta">${tr(`كل ${nf.format(2000)} نقطة = ${sar(2000*r.pv)} ريال، تستخدمها على أي شي تشتريه من عندنا.`,`Every ${nf.format(2000)} points = ${sar(2000*r.pv)} SAR to use on purchases from us.`)}</div>`;
+    const R=rule(c);
+    if (sent) h+=`<div class="note ok">${tr(`وصل طلبك: ${nf.format(sent.pts)} نقطة = ${sar(sent.sar)} ريال. بنأكده لك ونبلغك أول ما يصير.`,`Request received: ${nf.format(sent.pts)} points = ${sar(sent.sar)} SAR. We'll review it and let you know.`)}</div>`;
+    else if (c.pending) h+=`<div class="note">${errorText("pending")}</div>`;
+    else if (R.max<R.min) h+=`<div class="meta">${tr(`تقدر تحوّل من ${nf.format(R.min)} نقطة وفوق. باقي لك <b class="ok">${nf.format(Math.max(0,R.min-c.balance))}</b> نقطة.`,`You can convert from ${nf.format(R.min)} points. You need <b class="ok">${nf.format(Math.max(0,R.min-c.balance))}</b> more.`)}</div>`;
+    else {
+      const v=pick||0,st=check(c,v);
+      h+=`<h3>${tr("حوّل نقاطك لرصيد","Convert points to credit")}</h3>
+        <label class="amt"><input id="pts" type="text" inputmode="numeric" autocomplete="off" placeholder="${nf.format(R.max)}" value="${v || ""}" aria-label="${tr("كم نقطة تحوّل؟","Points to convert")}"><span>${tr("نقطة","points")}</span></label>
+        <div class="chips">${[R.min,R.max].filter((x,i,a)=>a.indexOf(x)===i).map(x=>`<button type="button" class="chip" data-pts="${x}">${x===R.max ? tr(`الكل · ${nf.format(x)}`,`All · ${nf.format(x)}`) : nf.format(x)}</button>`).join("")}</div>
+        <div class="worth" id="worth">${worthText(c,v)}</div>
+        <button type="button" class="wide" id="ask" ${!st.ok || asking==="sending" ? "disabled" : ""}>${asking==="sending" ? tr("نرسل طلبك…","Sending your request…") : asking && st.ok ? tr(`أكّد: ${nf.format(v)} نقطة = ${sar(v*R.pv)} ريال`,`Confirm: ${nf.format(v)} points = ${sar(v*R.pv)} SAR`) : tr("اطلب التحويل","Request conversion")}</button>
+        ${sendErrCode ? `<div class="meta err">${errorText(sendErrCode)}</div>` : `<div class="meta">${tr("الطلب يوصلنا، ونأكده ونضيف الرصيد لحسابك.","We'll review your request and add the credit to your account.")}</div>`}`;
+    }
+  }
+  return h+"</section>";
+}
+function render(c) {
+  card=c; pageState="card";
+  const rows=(c.history||[]).map(h=>`<li><div><div class="r" dir="auto">${esc(reasonText(h.r))}</div><div class="d">${h.d ? date(h.d) : ""}</div></div><div class="p ${h.p>0 ? "plus" : "minus"}">${h.p>0 ? "+" : "−"}${nf.format(Math.abs(h.p))}</div></li>`).join("");
+  const t=c.tier;
+  app.innerHTML=`<section class="card">
+      <div class="who"><div class="name" dir="auto">${esc(c.name||tr("عضو BBGrails","BBGrails member"))}</div><div class="code">${esc(c.code||"")}</div></div>
+      ${t ? `<span class="badge${t.limit>0?"":" base"}">${esc(t.name)}</span>` : ""}
+      <div class="label">${tr("رصيد النقاط","Points balance")}</div>
+      <div class="balance"><span class="num">${nf.format(c.balance||0)}</span><span class="unit">${tr("نقطة","points")}</span></div>
+      ${c.updated ? `<div class="upd">${tr("آخر تحديث","Last updated")}: ${date(c.updated,true)}</div>` : ""}
+    </section>${perksHtml(c)}${creditHtml(c)}<h2>${tr("سجل النقاط","Points history")}</h2>
+    ${rows ? `<ul>${rows}</ul>` : `<div class="empty">${tr("لسا ما في حركات. أول نقاطك جاية في البث الجاي.","No transactions yet. Earn your first points in our next live stream.")}</div>`}`;
+  document.title=`${c.name ? c.name+" · " : ""}${tr("بطاقة نقاط BBGrails","BBGrails points card")}`;
+  app.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{pick=Number(b.dataset.pts);asking=false;sendErrCode="";render(card);});
+  const input=document.getElementById("pts");
+  if(input) input.oninput=()=>{
+    const digits=input.value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^0-9]/g,"").slice(0,9);
+    if(input.value!==digits) input.value=digits;
+    pick=Number(digits)||0; asking=false; sendErrCode="";
+    document.getElementById("worth").innerHTML=worthText(card,pick);
+    const ask=document.getElementById("ask");ask.disabled=!check(card,pick).ok;ask.textContent=tr("اطلب التحويل","Request conversion");
+  };
+  const ask=document.getElementById("ask");
+  if(ask) ask.onclick=()=>{if(!check(card,pick).ok)return;asking===true?send():(asking=true,sendErrCode="",render(card));};
+}
+async function send() {
+  asking="sending";render(card);
+  try {
+    const res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({m:token,pts:pick})});
+    const data=await res.json();
+    if(data.ok){sent=data;card.pending=true;}
+    else{sendErrCode=data.error||"unknown";if(data.error==="pending")card.pending=true;}
+  } catch(e){sendErrCode="network";}
+  asking=false;render(card);
+}
+function draw() {
+  document.title=tr("بطاقة نقاط BBGrails","BBGrails points card");
+  if(pageState==="card" && card) return render(card);
+  if(pageState==="bad_link") return state(tr("الرابط غير صحيح","Invalid link"),tr("تأكد إنك فتحت الرابط كامل مثل ما وصلك.","Make sure you opened the full link you received."));
+  if(pageState==="not_found") return state(tr("ما لقينا البطاقة","Card not found"),tr("تأكد من الرابط، أو تواصل معنا على إنستغرام.","Check the link or contact us on Instagram."));
+  if(pageState==="error") return state(tr("ما قدرنا نحمّل البطاقة","Couldn't load your card"),tr("تأكد من الإنترنت وجرّب بعد شوي.","Check your connection and try again."),true);
+  state(tr("جاري تحميل البطاقة…","Loading your card…"),"");
+}
+async function load() {
+  if(!/^[a-z0-9]{10}$/.test(token)){pageState="bad_link";return draw();}
+  pageState="loading";draw();
+  try {
+    const res=await fetch(`${API_URL}?m=${encodeURIComponent(token)}`,{cache:"no-store"});const data=await res.json();
+    if(data.error==="not_found"){pageState="not_found";return draw();}
+    if(data.error)throw new Error(data.error);
+    render(data);
+  }catch(e){pageState="error";draw();}
+}
+setLanguage(locale); load();
+</script>
+</body>
+</html>
