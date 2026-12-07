@@ -112,7 +112,7 @@ const errorText = (c) => ({
   pending: tr("عندك طلب قيد المراجعة. بنأكده لك قريب.","You already have a request under review."),
   invalid_amount: tr("رصيدك تغيّر. حدّث الصفحة وجرّب مرة ثانية.","Your balance may have changed. Refresh and try again."),
   closed: tr("التحويل موقف مؤقتًا. تواصل معنا.","Redemption is temporarily unavailable. Contact us."),
-  busy: tr("فيه ضغط بسيط. جرّب بعد ثواني.","The service is busy. Try again in a few seconds."),
+  busy: tr("الخدمة مشغولة مؤقتًا، جرّب بعد دقيقة.","The service is busy right now. Try again in a minute."),
   network: tr("ما قدرنا نرسل الطلب. تأكد من الإنترنت وجرّب مرة ثانية.","We couldn't send your request. Check your connection and try again."),
   unknown: tr("ما قدرنا نرسل الطلب. جرّب مرة ثانية.","We couldn't send your request. Please try again.")
 })[c] || tr("ما قدرنا نرسل الطلب. جرّب مرة ثانية.","We couldn't send your request. Please try again.");
@@ -256,6 +256,7 @@ function draw() {
   if(pageState==="card" && card) return render(card);
   if(pageState==="bad_link") return state(tr("الرابط غير صحيح","Invalid link"),tr("تأكد إنك فتحت الرابط كامل مثل ما وصلك.","Make sure you opened the full link you received."));
   if(pageState==="not_found") return state(tr("ما لقينا البطاقة","Card not found"),tr("تأكد من الرابط، أو تواصل معنا على إنستغرام.","Check the link or contact us on Instagram."));
+  if(pageState==="busy") return state(tr("الخدمة مشغولة مؤقتًا","The service is busy right now"),tr("فيه ضغط على البطاقات الحين. جرّب بعد دقيقة.","Lots of members are checking their cards. Try again in a minute."),true);
   if(pageState==="error") return state(tr("ما قدرنا نحمّل البطاقة","Couldn't load your card"),tr("تأكد من الإنترنت وجرّب بعد شوي.","Check your connection and try again."),true);
   state(tr("جاري تحميل البطاقة…","Loading your card…"),"");
 }
@@ -265,6 +266,7 @@ async function load() {
   try {
     const res=await fetch(`${API_URL}?m=${encodeURIComponent(token)}`,{cache:"no-store"});const data=await res.json();
     if(data.error==="not_found"){pageState="not_found";return draw();}
+    if(data.error==="busy"){pageState="busy";draw();clearTimeout(window.__retry);window.__retry=setTimeout(load,60000);return;}
     if(data.error)throw new Error(data.error);
     render(data);
   }catch(e){pageState="error";draw();}
