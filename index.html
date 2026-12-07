@@ -31,6 +31,10 @@
   .balance { display:flex; align-items:baseline; gap:10px; margin-top:4px; }
   .num { font-family:"Cormorant Garamond", "Noto Naskh Arabic", serif; font-size:64px; font-weight:700; line-height:1.05; letter-spacing:-.02em; font-variant-numeric:tabular-nums; direction:ltr; }
   .unit { font-size:18px; color:var(--gold); font-weight:600; }
+  .hint { font-size:13px; color:var(--muted); margin-top:4px; line-height:1.5; }
+  .label.s { margin-top:0; color:var(--cream); font-weight:600; }
+  .stat { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:20px; padding-top:16px; border-top:1px solid rgba(242,236,224,.1); }
+  .snum { font-family:"Cormorant Garamond", "Noto Naskh Arabic", serif; font-size:36px; font-weight:700; line-height:1; font-variant-numeric:tabular-nums; direction:ltr; color:var(--gold); }
   .upd { margin-top:18px; font-size:13px; color:var(--muted); }
   h2 { font-size:16px; font-weight:600; padding:0 4px; }
   ul { list-style:none; padding:0; border:1px solid rgba(242,236,224,.08); border-radius:18px; background:var(--panel); }
@@ -89,9 +93,10 @@
   </div>
   <p class="foot" id="footer">BBGrails · برنامج الولاء · نلتقي لايف على Trofee</p>
 </main>
+<script src="config.js"></script>
 <script>
 // Paste the Google Apps Script web app URL (ends with /exec) here.
-const API_URL = "https://script.google.com/macros/s/AKfycbz2FvggTs1b5pu9zxUdugqkkKZP86696In-oKC_fR-oIf-UscJQGu7TxcKVY0SZALBg/exec";
+const API_URL = window.BBG_API_URL || "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
 const app = document.getElementById("app"), footer = document.getElementById("footer");
 const nf = new Intl.NumberFormat("en");
 const token = (new URLSearchParams(location.search).get("m") || "").toLowerCase();
@@ -216,8 +221,10 @@ function render(c) {
   app.innerHTML=`<section class="card">
       <div class="who"><div class="name" dir="auto">${esc(c.name||tr("عضو BBGrails","BBGrails member"))}</div><div class="code">${esc(c.code||"")}</div></div>
       ${t ? `<span class="badge${t.limit>0?"":" base"}">${esc(t.name)}</span>` : ""}
-      <div class="label">${tr("رصيد النقاط","Points balance")}</div>
+      <div class="label">${tr("النقاط المتاحة","Available points")}</div>
       <div class="balance"><span class="num">${nf.format(c.balance||0)}</span><span class="unit">${tr("نقطة","points")}</span></div>
+      <div class="hint">${tr("تقدر تحوّلها لرصيد مشتريات","You can convert these to purchase credit")}</div>
+      <div class="stat"><div><div class="label s">${tr(`النقاط اللي كسبتها · آخر ${c.months||6} شهور`,`Points you earned · last ${c.months||6} months`)}</div><div class="hint">${tr("هذي تحدد مستواك، والتحويل ما ينقصها","These set your tier. Converting doesn't reduce them")}</div></div><div class="snum">${nf.format(c.window||0)}</div></div>
       ${c.updated ? `<div class="upd">${tr("آخر تحديث","Last updated")}: ${date(c.updated,true)}</div>` : ""}
     </section>${perksHtml(c)}${creditHtml(c)}<h2>${tr("سجل النقاط","Points history")}</h2>
     ${rows ? `<ul>${rows}</ul>` : `<div class="empty">${tr("لسا ما في حركات. أول نقاطك جاية في البث الجاي.","No transactions yet. Earn your first points in our next live stream.")}</div>`}`;
